@@ -15,18 +15,24 @@ The basics:
    their C/C++/JS counterparts.
  - **Setting a first variable to a second variable *copies* the contents of the**
    **second variable overtop of the first,** unlike JavaScript, where only primitive
-   types (strings, integers) behave this way.
+   types (strings, integers, etc.) behave this way.
  - All references to variables must begin with `$`, e.g. `$a = 5; $b = $a;`.
  - Variables may be referenced by name by placing `[]`s immediately following
    the `$`; e.g. `$['a'] = 5;` and `$a = 5;` are functionally identical code,
    as is `$var = "a"; $[$var] = 5;`.
  - Referencing child objects can be done using the `.` or `[]` tokens.
- - **All parameters to functions must be named** except for the first, which
+ - Functions are defined using `function () { ... }`.
+  - Nothing ever goes between the `function` and the `()` in the declaration. Functions may be
+   assigned to variables the same way as any other type.
+  - **All parameters to functions must be named** except for the first, which
    may be left unnamed (e.g. `func("this is the first argument", secondarg: 5, whatever: $a)`).
-  - Since they are named, order is irrelevant, and so they may be specified in any order.
+  - Since parameters are named, order is irrelevant, and so they may be specified in any order.
   - Any parameter that does not have a specified value (meaning, the `:` and statement
     following it are left out) will be assumed to be a true boolean
     (e.g. `func("thing", recursive)` is equivalent to `func("thing", recursive: true)`).
+  - All function parameters are passed in to the function as locals, e.g. for the above example,
+   `$recursive` will be `true` inside the function body. Additionally, all the arguments to the
+   function are also present in map form in a local that can be accessed using `$__arguments`.
  - Strings enclosed by double-quotes (`"`) are normal strings, and strings enclosed by
    single-quotes (`'`) are literal strings.
    - (e.g. if the two characters `\` and `n` occur one after another, they will be treated
@@ -51,13 +57,13 @@ Members:
    is not. `minimum` must be a string in the format `0`, `0.0`, or `0.0.0`.
 
 ### `$$Compilers: map`
-Contains a map of programming languages to compilers (e.g. `$$Compilers['C']` might equal `"GNU"`).
-Note that **if a specific programming language has not yet been used by any target, its**
-**`$$Compilers` entry will be undefined**, as Phoenix only detects compilers when it needs to.
+Contains a map of programming languages to compilers (e.g. `$$Compilers['C']` might
+equal `"GNU"`). **NOTE** that if a specific programming language has not yet been used
+by any target nor specified in a call to `Project()`, its `$$Compilers` entry will be
+undefined, as Phoenix only detects compilers when it needs to.
 
 Additionally, for all the values specified inside `$$Compilers`, they are also added to superglobal
-namespace as a true boolean (e.g., so if `$$Compilers['C']` is `"Clang"`, then `$$Clang` will be `true`,
-a useful shorthand).
+namespace as a true boolean (e.g., so if `$$Compilers['C']` is `"Clang"`, then `$$Clang` will be `true`).
 
 ### `$$OS: string`
 Contains the user-friendly name of the operating system that the software is
@@ -65,7 +71,7 @@ being built for. Possible values are: `"Windows"`, `"Linux"`, `"FreeBSD"`,
 `"Haiku"`, or `"Apple"`.
 
 Additionally, the OS' "raw" name will be added to the superglobals as a true
-boolean, one of `$$WIN32`, `$$LINUX`, `$$FREEBSD`, `$$HAIKU`, or `$$APPLE`.
+boolean (one of `$$WIN32`, `$$LINUX`, `$$FREEBSD`, `$$HAIKU`, or `$$APPLE`).
 And on UNIX (POSIX) systems, `$$UNIX` will also be set to `true`.
 
 Functions
