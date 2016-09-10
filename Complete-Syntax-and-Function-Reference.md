@@ -46,15 +46,24 @@ The basics:
  - Superglobals are denoted by an extra `$` (e.g. `$$Phoenix`). They are created by Phoenix
    itself, and can *only* be accessed, not created, destroyed, modified, or copied.
 
+Primitive Types
+---------------------------------------
+### `string`
+ - `length: integer`
+   - Returns the length of the string.
+
+### `list`
+ - `length: integer`
+   - Returns the number of items in the list.
+
 Superglobals
 ---------------------------------------
 ### `$$Phoenix: map`
 The "Phoenix" superglobal. Contains various information about this Phoenix instance.
-Members:
  - `checkVersion: function(minimum: string)`
-   This should be the first call at the top of any root Phoenixfile. It ensures that
-   the running version of Phoenix is at least `minimum`, and exits immediately if it
-   is not. `minimum` must be a string in the format `0`, `0.0`, or `0.0.0`.
+  - This should be the first call at the top of any root Phoenixfile. It ensures that
+    the running version of Phoenix is at least `minimum`, and exits immediately if it
+    is not. `minimum` must be a string in the format `0`, `0.0`, or `0.0.0`.
 
 ### `$$Compilers: map`
 Contains a map of programming languages to compilers (e.g. `$$Compilers['C']` might
@@ -90,6 +99,18 @@ exit reason.
 ### `parseInt(0: string)`
 Parses the first argument as an integer and returns the result. If it cannot
 be parsed as such, it returns `undefined`.
+
+### `File(0: string)`
+Creates a new `File` object. Members:
+ - `exists: function()`
+   - Returns whether or not the file presently exists and is actually a file.
+     (If it is a directory, this function will return false).
+ - `getContents: function()`
+   - Returns the file's contents as a string.
+ - `setContents: function(0: string)`
+   - Sets the file's contents to `0`.
+ - `remove: function(0: string)`
+   - Permanently deletes the file.
 
 ------
 
